@@ -372,9 +372,6 @@ export function AIGenerator({ projectId }: { projectId?: string } = {}) {
       setEditableQuestions(data.questions.map((q, i) => ({
         ...q,
         order: i + 1,
-        starterCode: q.starterCode
-          ? { ...q.starterCode, language: q.starterCode.language.toLowerCase() }
-          : undefined,
       })));
     } catch {
       toast({ title: "Generation failed", description: "Please try again or create the interview manually.", variant: "destructive" });
@@ -470,7 +467,6 @@ export function AIGenerator({ projectId }: { projectId?: string } = {}) {
             isRequired: q.isRequired ?? true,
             options: q.options ?? undefined,
             followUpPrompts: q.followUpPrompts ?? undefined,
-            starterCode: undefined,
           })
         )
       );
@@ -1482,7 +1478,6 @@ function ImportDialog({
       description: q.description ?? "",
       isRequired: true,
       options: q.options as GeneratedQuestion["options"],
-      starterCode: q.starterCode as GeneratedQuestion["starterCode"],
     }));
     onImport(mapped);
     setSelectedIds(new Set());
