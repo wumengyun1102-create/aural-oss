@@ -2,7 +2,7 @@
 
 type LangKey = "en" | "zh";
 
-const DEFAULT_LANG: LangKey = "en";
+const DEFAULT_LANG: LangKey = "zh";
 
 export type BiText = { zh: string; en: string };
 

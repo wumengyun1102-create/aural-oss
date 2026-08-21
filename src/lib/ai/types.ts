@@ -62,12 +62,10 @@ export interface GeneratedInterview {
 export interface GeneratedQuestion {
   order: number;
   text: string;
-  type: "OPEN_ENDED" | "SINGLE_CHOICE" | "MULTIPLE_CHOICE" | "CODING" | "WHITEBOARD" | "RESEARCH";
+  type: "OPEN_ENDED" | "SINGLE_CHOICE" | "MULTIPLE_CHOICE" | "RESEARCH";
   description?: string;
   timeLimitSeconds?: number;
   isRequired: boolean;
   options?: { options: string[]; allowMultiple?: boolean };
   followUpPrompts?: string[];
-  /** Starter code template for CODING questions. */
-  starterCode?: { language: string; code: string };
 }

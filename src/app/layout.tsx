@@ -75,6 +75,8 @@ export const metadata: Metadata = {
   },
 };
 
+import { LanguageProvider } from '@/contexts/LanguageContext'; 
+
 export default function RootLayout({
   children,
 }: {
@@ -84,7 +86,9 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body className={inter.className}>
         <Providers>
-          {children}
+          <LanguageProvider>   {/* 加在这里，包裹 children */}
+            {children}
+          </LanguageProvider>
           <Toaster />
         </Providers>
       </body>
