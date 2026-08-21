@@ -758,7 +758,7 @@ export default function AnswerBankPage() {
           <div className="relative min-w-[220px] flex-1">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
-              placeholder="Search questions, answers, notes…"
+              placeholder="搜索问题、回答、备注…"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               className="pl-9"
@@ -847,8 +847,8 @@ export default function AnswerBankPage() {
               <div>
                 <p className="font-medium">
                   {isFiltering
-                    ? "No saved answers match your filters."
-                    : "No saved answers yet."}
+                    ? "没有符合筛选条件的已保存回答。"
+                    : "还没有保存的回答。"}
                 </p>
                 <p className="mt-1 max-w-md text-sm text-muted-foreground">
                   {isFiltering

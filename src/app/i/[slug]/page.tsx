@@ -69,7 +69,7 @@ export default function PublicInterviewPage() {
     },
     onError: (err) => {
       toast({
-        title: "Failed to start interview",
+        title: "启动面试失败",
         description: err.message,
         variant: "destructive",
       });
@@ -201,7 +201,7 @@ export default function PublicInterviewPage() {
                   id="name"
                   value={participantName}
                   onChange={(e) => setParticipantName(e.target.value)}
-                  placeholder="Enter your name"
+                  placeholder="请输入你的姓名"
                   required
                 />
               </div>
@@ -214,7 +214,7 @@ export default function PublicInterviewPage() {
                   type="email"
                   value={participantEmail}
                   onChange={(e) => setParticipantEmail(e.target.value)}
-                  placeholder="Enter your email"
+                  placeholder="请输入你的邮箱"
                   required
                 />
               </div>
@@ -224,7 +224,7 @@ export default function PublicInterviewPage() {
                   {interview.data.questions.length} questions &middot;{" "}
                   {interview.data.timeLimitMinutes
                     ? `${interview.data.timeLimitMinutes} min`
-                    : "No time limit"}
+                    : "不限时"}
                   
                 </p>
               </div>
@@ -235,8 +235,8 @@ export default function PublicInterviewPage() {
                     <Mic className="h-4 w-4 text-primary" />
                     <span>
                       {interview.data.chatEnabled
-                        ? "This interview supports voice and text chat"
-                        : "This interview uses voice mode (requires Chrome or Edge)"}
+                        ? "本面试支持语音和文字聊天"
+                        : "本面试使用语音模式（需使用 Chrome 或 Edge 浏览器）"}
                     </span>
                   </>
                 ) : (

@@ -154,7 +154,7 @@ export default function ProjectSettingsGeneralPage() {
               {updateMutation.isPending && (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               )}
-              {isZh ? "保存" : "Save"}
+              "保存"
             </Button>
           )}
         </CardContent>
@@ -194,7 +194,7 @@ export default function ProjectSettingsGeneralPage() {
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel>
-                    {isZh ? "取消" : "Cancel"}
+                    "取消"
                   </AlertDialogCancel>
                   <AlertDialogAction
                     className="bg-destructive text-destructive-foreground hover:bg-destructive/90"

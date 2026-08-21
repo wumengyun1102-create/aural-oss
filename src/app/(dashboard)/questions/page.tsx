@@ -552,7 +552,7 @@ export default function QuestionsPage() {
               onClick={() => setSelectedIds(new Set())}
             >
               <X className="mr-1 h-4 w-4" />
-              {isZh ? "取消" : "Cancel"}
+              "取消"
             </Button>
           </>
         )}
@@ -689,7 +689,7 @@ export default function QuestionsPage() {
               <div className="flex items-center justify-between border-t px-4 py-3">
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <span>Rows per page</span>
-                  <span>{isZh ? "每页行数" : "Rows per page"}</span>
+                  <span>"每页行数"</span>
                   <select
                     className="rounded border bg-background px-2 py-1 text-sm"
                     value={pageSize}
@@ -753,12 +753,12 @@ export default function QuestionsPage() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>{isZh ? "取消" : "Cancel"}</AlertDialogCancel>
+            <AlertDialogCancel>"取消"</AlertDialogCancel>
             <AlertDialogAction
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               onClick={handleBulkDelete}
             >
-              {isZh ? "删除" : "Delete"}
+              "删除"
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -822,7 +822,7 @@ export default function QuestionsPage() {
                 setCopyTarget("");
               }}
             >
-              {isZh ? "取消" : "Cancel"}
+              "取消"
             </Button>
             <Button
               onClick={handleCopyToInterview}

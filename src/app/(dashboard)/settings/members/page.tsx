@@ -248,7 +248,7 @@ export default function ProjectMembersPage() {
               </div>
               <DialogFooter>
                 <Button variant="outline" onClick={() => setInviteOpen(false)}>
-                  {isZh ? "取消" : "Cancel"}
+                  "取消"
                 </Button>
                 <Button
                   onClick={() =>
@@ -433,7 +433,7 @@ export default function ProjectMembersPage() {
                               </AlertDialogHeader>
                               <AlertDialogFooter>
                                 <AlertDialogCancel>
-                                  {isZh ? "取消" : "Cancel"}
+                                  "取消"
                                 </AlertDialogCancel>
                                 <AlertDialogAction
                                   className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
@@ -487,7 +487,7 @@ export default function ProjectMembersPage() {
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>
-                  {isZh ? "取消" : "Cancel"}
+                  "取消"
                 </AlertDialogCancel>
                 <AlertDialogAction
                   className="bg-destructive text-destructive-foreground hover:bg-destructive/90"

@@ -41,12 +41,10 @@ import { useState } from "react";
 export default function NewInterviewPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { locale } = useAppLocale();
   const { currentProject } = useProject();
   const projectId =
     searchParams.get("projectId") ?? currentProject?.id ?? undefined;
   const { toast } = useToast();
-  const isZh = locale === "zh";
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [objective, setObjective] = useState("");
@@ -66,12 +64,12 @@ export default function NewInterviewPage() {
 
   const createMutation = trpc.interview.create.useMutation({
     onSuccess: (interview) => {
-      toast({ title: isZh ? "面试已创建" : "Interview created" });
+      toast({ title: "面试已创建" });
       router.push(`/interviews/${interview.id}/edit`);
     },
     onError: (error) => {
       toast({
-        title: isZh ? "错误" : "Error",
+        title: "错误",
         description: error.message,
         variant: "destructive",
       });
@@ -104,25 +102,19 @@ export default function NewInterviewPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-3xl font-bold">
-          {isZh ? "创建面试" : "Create Interview"}
-        </h1>
-        <p className="text-muted-foreground">
-          {isZh
-            ? "手动创建，或使用 AI 为你生成一场面试。"
-            : "Build manually or let AI generate an interview for you."}
-        </p>
+        <h1 className="text-3xl font-bold">创建面试</h1>
+        <p className="text-muted-foreground">手动创建，或使用 AI 为你生成一场面试。</p>
       </div>
 
       <Tabs defaultValue="ai" className="space-y-6">
         <TabsList className="grid w-full grid-cols-2">
           <TabsTrigger value="ai" className="gap-2">
             <Sparkles className="h-4 w-4" />
-            {isZh ? "AI 生成器" : "AI Generator"}
+            AI 生成器
           </TabsTrigger>
           <TabsTrigger value="manual" className="gap-2">
             <PenLine className="h-4 w-4" />
-            {isZh ? "手动创建" : "Manual"}
+            手动创建
           </TabsTrigger>
         </TabsList>
 
@@ -133,69 +125,47 @@ export default function NewInterviewPage() {
         <TabsContent value="manual">
           <Card>
             <CardHeader>
-              <CardTitle>{isZh ? "手动创建" : "Create Manually"}</CardTitle>
-              <CardDescription>
-                {isZh
-                  ? "先完成基础设置，然后在编辑器中添加题目。"
-                  : "Set up the basics, then add questions in the editor."}
-              </CardDescription>
+              <CardTitle>手动创建</CardTitle>
+              <CardDescription>先完成基础设置，然后在编辑器中添加题目。</CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleManualCreate} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="title">{isZh ? "标题" : "Title"}</Label>
+                  <Label htmlFor="title">标题</Label>
                   <Input
                     id="title"
-                    placeholder={
-                      isZh
-                        ? "例如：高级 React 开发工程师面试"
-                        : "e.g. Senior React Developer Interview"
-                    }
+                    placeholder="例如：高级 React 开发工程师面试"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     required
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="description">
-                    {isZh ? "描述" : "Description"}
-                  </Label>
+                  <Label htmlFor="description">描述</Label>
                   <Textarea
                     id="description"
-                    placeholder={
-                      isZh
-                        ? "简要描述这场面试..."
-                        : "Brief description of this interview..."
-                    }
+                    placeholder="简要描述这场面试..."
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="objective">
-                    {isZh ? "目标" : "Objective"}
-                  </Label>
+                  <Label htmlFor="objective">目标</Label>
                   <Textarea
                     id="objective"
-                    placeholder={
-                      isZh
-                        ? "你希望通过这场面试了解什么？"
-                        : "What do you want to learn from this interview?"
-                    }
+                    placeholder="你希望通过这场面试了解什么？"
                     value={objective}
                     onChange={(e) => setObjective(e.target.value)}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="duration">
-                    {isZh ? "时长（分钟）" : "Duration (minutes)"}
-                  </Label>
+                  <Label htmlFor="duration">时长（分钟）</Label>
                   <Input
                     id="duration"
                     type="number"
                     min={1}
                     max={120}
-                    placeholder={isZh ? "例如：30" : "e.g. 30"}
+                    placeholder="例如：30"
                     value={duration ?? ""}
                     onChange={(e) =>
                       setDuration(
@@ -203,29 +173,21 @@ export default function NewInterviewPage() {
                       )
                     }
                   />
-                  <p className="text-xs text-muted-foreground">
-                    {isZh
-                      ? "可选。建议的面试时长限制。"
-                      : "Optional. Recommended time limit for the interview."}
-                  </p>
+                  <p className="text-xs text-muted-foreground">可选。建议的面试时长限制。</p>
                 </div>
 
                 <div className="space-y-2">
-                  <Label>{isZh ? "沟通渠道" : "Communication Channels"}</Label>
+                  <Label>沟通渠道</Label>
                   <p className="text-xs text-muted-foreground">
-                    {isZh
-                      ? "选择候选人在面试中的参与方式。至少启用一个渠道。"
-                      : "Choose how participants interact during the interview. At least one channel must be enabled."}
+                    选择候选人在面试中的参与方式。至少启用一个渠道。
                   </p>
                   <div className="space-y-2 rounded-lg border p-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <MessageSquare className="h-4 w-4 text-muted-foreground" />
                         <div>
-                          <Label>{isZh ? "聊天" : "Chat"}</Label>
-                          <p className="text-xs text-muted-foreground">
-                            {isZh ? "文字消息" : "Text messaging"}
-                          </p>
+                          <Label>聊天</Label>
+                          <p className="text-xs text-muted-foreground">文字消息</p>
                         </div>
                       </div>
                       <Switch
@@ -241,12 +203,8 @@ export default function NewInterviewPage() {
                       <div className="flex items-center gap-2">
                         <Mic className="h-4 w-4 text-muted-foreground" />
                         <div>
-                          <Label>{isZh ? "语音" : "Voice"}</Label>
-                          <p className="text-xs text-muted-foreground">
-                            {isZh
-                              ? "语音对话（Chrome 或 Edge）"
-                              : "Speech conversation (Chrome or Edge)"}
-                          </p>
+                          <Label>语音</Label>
+                          <p className="text-xs text-muted-foreground">语音对话（Chrome 或 Edge）</p>
                         </div>
                       </div>
                       <Switch
@@ -263,12 +221,8 @@ export default function NewInterviewPage() {
                       <div className="flex items-center gap-2">
                         <Video className="h-4 w-4 text-muted-foreground" />
                         <div>
-                          <Label>{isZh ? "视频" : "Video"}</Label>
-                          <p className="text-xs text-muted-foreground">
-                            {isZh
-                              ? "摄像头与屏幕录制"
-                              : "Camera & screen recording"}
-                          </p>
+                          <Label>视频</Label>
+                          <p className="text-xs text-muted-foreground">摄像头与屏幕录制</p>
                         </div>
                       </div>
                       <Switch
@@ -281,19 +235,15 @@ export default function NewInterviewPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>{isZh ? "防作弊模式" : "Anti-Cheating Mode"}</Label>
+                  <Label>防作弊模式</Label>
                   <div className="rounded-lg border p-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <ShieldCheck className="h-4 w-4 text-muted-foreground" />
                         <div>
-                          <Label>
-                            {isZh ? "启用防作弊" : "Enable Anti-Cheating"}
-                          </Label>
+                          <Label>启用防作弊</Label>
                           <p className="text-xs text-muted-foreground">
-                            {isZh
-                              ? "需要摄像头、麦克风和屏幕共享。可监控切换标签页、阻止外部粘贴，并检测多屏。"
-                              : "Requires camera, mic & screen sharing. Monitors tab switches, blocks external paste, and detects multiple screens"}
+                            需要摄像头、麦克风和屏幕共享。可监控切换标签页、阻止外部粘贴，并检测多屏。
                           </p>
                         </div>
                       </div>
@@ -304,37 +254,15 @@ export default function NewInterviewPage() {
                     </div>
                     {antiCheatingEnabled && (
                       <div className="mt-3 rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:bg-amber-950/30 dark:text-amber-200">
-                        <p className="font-medium">
-                          {isZh
-                            ? "启用后，候选人将遇到以下限制："
-                            : "When enabled, interviewees will experience:"}
-                        </p>
+                        <p className="font-medium">启用后，候选人将遇到以下限制：</p>
                         <ul className="mt-1 list-inside list-disc space-y-0.5">
-                          <li>
-                            {isZh
-                              ? "必须开启摄像头、麦克风和屏幕共享（不可跳过）"
-                              : "Camera, microphone, and screen sharing will be mandatory (cannot be skipped)"}
-                          </li>
-                          <li>
-                            {isZh
-                              ? "切换标签页和窗口失焦会被记录并标记"
-                              : "Tab switching and window focus loss will be tracked and flagged"}
-                          </li>
-                          <li>
-                            {isZh
-                              ? "将阻止从面试页面外部粘贴内容"
-                              : "Pasting content from outside the interview page will be blocked"}
-                          </li>
-                          <li>
-                            {isZh
-                              ? "会检测并警告多显示器环境"
-                              : "Multiple monitor setups will be detected and warned against"}
-                          </li>
+                          <li>必须开启摄像头、麦克风和屏幕共享（不可跳过）</li>
+                          <li>切换标签页和窗口失焦会被记录并标记</li>
+                          <li>将阻止从面试页面外部粘贴内容</li>
+                          <li>会检测并警告多显示器环境</li>
                         </ul>
                         <p className="mt-1.5 text-amber-700 dark:text-amber-300">
-                          {isZh
-                            ? "候选人在开始前会被明确告知这些限制。"
-                            : "Candidates will be informed of these restrictions before starting."}
+                          候选人在开始前会被明确告知这些限制。
                         </p>
                       </div>
                     )}
@@ -343,12 +271,10 @@ export default function NewInterviewPage() {
 
                 {/* AI Configuration */}
                 <div className="mt-4 space-y-3">
-                  <Label className="block text-sm font-medium">
-                    {isZh ? "AI 配置" : "AI Configuration"}
-                  </Label>
+                  <Label className="block text-sm font-medium">AI 配置</Label>
                   <div className="grid gap-4 rounded-lg border p-3 sm:grid-cols-3">
                     <div className="space-y-2">
-                      <Label>{isZh ? "语气" : "Tone"}</Label>
+                      <Label>语气</Label>
                       <Select
                         value={aiTone}
                         onValueChange={(v) => setAiTone(v as typeof aiTone)}
@@ -366,7 +292,7 @@ export default function NewInterviewPage() {
                       </Select>
                     </div>
                     <div className="space-y-2">
-                      <Label>{isZh ? "追问深度" : "Follow-up Depth"}</Label>
+                      <Label>追问深度</Label>
                       <Select
                         value={followUpDepth}
                         onValueChange={(v) =>
@@ -379,14 +305,14 @@ export default function NewInterviewPage() {
                         <SelectContent>
                           {FOLLOW_UP_DEPTHS.map((d) => (
                             <SelectItem key={d.value} value={d.value}>
-                              {d.label} ({d.description})
+                              {d.label}（{d.description}）
                             </SelectItem>
                           ))}
                         </SelectContent>
                       </Select>
                     </div>
                     <div className="space-y-2">
-                      <Label>{isZh ? "语言" : "Language"}</Label>
+                      <Label>语言</Label>
                       <Select value={language} onValueChange={setLanguage}>
                         <SelectTrigger>
                           <SelectValue />
@@ -405,7 +331,7 @@ export default function NewInterviewPage() {
 
                 <Button type="submit" disabled={loading || !title}>
                   {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                  {isZh ? "创建面试" : "Create Interview"}
+                  创建面试
                 </Button>
               </form>
             </CardContent>

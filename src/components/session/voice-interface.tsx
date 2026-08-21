@@ -1776,7 +1776,7 @@ export function VoiceInterface({
                     ) : (
                       <Save className="h-3 w-3" />
                     )}
-                    {saveStatus === "saved" ? "Saved" : "Save"}
+                    "保存"
                   </button>
                 </div>
               </div>
@@ -1853,7 +1853,7 @@ export function VoiceInterface({
                     ) : (
                       <Save className="h-3 w-3" />
                     )}
-                    {codeSaveStatus === "saved" ? "Saved" : "Save"}
+                    "保存"
                   </button>
                 </div>
               </div>

@@ -35,7 +35,7 @@ export async function GET(
   }
 
   if (!session) {
-    return apiError("NOT_FOUND", "Session not found", 404);
+    return apiError("NOT_FOUND", "会话未找到", 404);
   }
 
   const rawInterview = session.interview;
@@ -44,7 +44,7 @@ export async function GET(
   ) as InterviewJoin | undefined;
 
   if (!interview) {
-    return apiError("NOT_FOUND", "Session not found", 404);
+    return apiError("NOT_FOUND", "会话未找到", 404);
   }
 
   if (!auth.projectIds.includes(interview.projectId)) {

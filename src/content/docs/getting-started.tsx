@@ -35,7 +35,7 @@ export const gettingStartedArticles: DocArticle[] = [
             Every completed session produces AI-generated summaries, per-question scores, key highlights, and areas for improvement — no manual review required.
           </DocFeature>
           <DocFeature title="AI Interview Generator">
-            Describe your goals in plain language and the AI generates a full interview with questions, assessment criteria, and recommended settings.
+            用自然语言描述你的目标，AI将生成包含题目、评估维度和推荐设置的完整面试。
           </DocFeature>
           <DocFeature title="Team Collaboration">
             Share interviews and results across your organization. Multiple team members can create interviews, review sessions, and export reports.

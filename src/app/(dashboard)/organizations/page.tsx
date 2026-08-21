@@ -169,7 +169,7 @@ function OrgSection({ org, isCurrent }: { org: OrgInfo; isCurrent: boolean }) {
                   variant="outline"
                   onClick={() => setNewProjectOpen(false)}
                 >
-                  {isZh ? "取消" : "Cancel"}
+                  "取消"
                 </Button>
                 <Button
                   onClick={() =>

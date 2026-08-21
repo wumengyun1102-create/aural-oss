@@ -126,7 +126,7 @@ export default function ProjectsPage() {
               </div>
               <DialogFooter>
                 <Button variant="outline" onClick={() => setCreateOpen(false)}>
-                  {isZh ? "取消" : "Cancel"}
+                  "取消"
                 </Button>
                 <Button
                   onClick={() =>

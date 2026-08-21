@@ -140,7 +140,7 @@ export default function ProjectDetailPage() {
                 onClick={() => updateMutation.mutate({ id: projectId, name })}
                 disabled={updateMutation.isPending || !name.trim()}
               >
-                {isZh ? "保存" : "Save"}
+                "保存"
               </Button>
               <Button
                 size="sm"
@@ -150,7 +150,7 @@ export default function ProjectDetailPage() {
                   setEditingName(false);
                 }}
               >
-                {isZh ? "取消" : "Cancel"}
+                "取消"
               </Button>
             </div>
           ) : (
@@ -201,13 +201,13 @@ export default function ProjectDetailPage() {
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel>
-                    {isZh ? "取消" : "Cancel"}
+                    "取消"
                   </AlertDialogCancel>
                   <AlertDialogAction
                     className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                     onClick={() => deleteMutation.mutate({ id: projectId })}
                   >
-                    {isZh ? "删除" : "Delete"}
+                    "删除"
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>

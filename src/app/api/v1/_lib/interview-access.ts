@@ -12,11 +12,11 @@ export async function assertInterviewProjectAccess(
     .single();
 
   if (error || !interview) {
-    return apiError("NOT_FOUND", "Interview not found", 404);
+    return apiError("NOT_FOUND", "面试未找到", 404);
   }
 
   if (!projectIds.includes(interview.projectId as string)) {
-    return apiError("FORBIDDEN", "You do not have access to this interview", 403);
+    return apiError("FORBIDDEN", "你没有权限访问此面试", 403);
   }
 
   return { projectId: interview.projectId as string };

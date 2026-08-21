@@ -83,7 +83,7 @@ export default function NewOrgPage() {
               onClick={() => router.push("/organizations")}
               disabled={loading}
             >
-              {isZh ? "取消" : "Cancel"}
+              "取消"
             </Button>
             <Button
               className="flex-1"

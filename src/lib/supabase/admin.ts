@@ -34,6 +34,14 @@ async function fetchWithRetry(
 let adminClient: SupabaseClient | null = null;
 
 export function getSupabaseAdmin() {
+   // ===== 调试日志开始 =====
+  console.log('=== Supabase Admin Client Debug ===');
+  console.log('1. SUPABASE_URL exists?', !!process.env.SUPABASE_URL);
+  console.log('2. SUPABASE_SERVICE_ROLE_KEY exists?', !!process.env.SUPABASE_SERVICE_ROLE_KEY);
+  console.log('3. SUPABASE_URL value (first 20 chars):', process.env.SUPABASE_URL?.slice(0, 20) || 'undefined');
+  console.log('4. NODE_ENV:', process.env.NODE_ENV);
+  console.log('5. VERCEL_ENV:', process.env.VERCEL_ENV || 'not in Vercel');
+  // ===== 调试日志结束 =====
   if (!adminClient) {
     const url = process.env.SUPABASE_URL;
     const key = process.env.SUPABASE_SERVICE_ROLE_KEY;

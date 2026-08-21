@@ -319,7 +319,7 @@ export default function ApiKeysSettingsPage() {
                                 </AlertDialogDescription>
                               </AlertDialogHeader>
                               <AlertDialogFooter>
-                                <AlertDialogCancel>{isZh ? "取消" : "Cancel"}</AlertDialogCancel>
+                                <AlertDialogCancel>"取消"</AlertDialogCancel>
                                 <AlertDialogAction
                                   onClick={() => revokeMutation.mutate({ id: row.id })}
                                   disabled={revokeMutation.isPending}
@@ -336,7 +336,7 @@ export default function ApiKeysSettingsPage() {
                               variant="ghost"
                               size="icon"
                               className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10"
-                              title={isZh ? "删除" : "Delete"}
+                              title="删除"
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>
@@ -353,13 +353,13 @@ export default function ApiKeysSettingsPage() {
                               </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
-                              <AlertDialogCancel>{isZh ? "取消" : "Cancel"}</AlertDialogCancel>
+                              <AlertDialogCancel>"取消"</AlertDialogCancel>
                               <AlertDialogAction
                                 className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                                 onClick={() => deleteMutation.mutate({ id: row.id })}
                                 disabled={deleteMutation.isPending}
                               >
-                                {isZh ? "删除" : "Delete"}
+                                "删除"
                               </AlertDialogAction>
                             </AlertDialogFooter>
                           </AlertDialogContent>
