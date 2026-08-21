@@ -159,98 +159,7 @@ const h = (text: string): { text: string; highlight: true } => ({
   highlight: true,
 });
 
-const PROMPT_TEMPLATES: PromptTemplate[] = [
-  {
-    label: "Tech Hiring",
-    icon: Code2,
-    segments: [
-      "Assess ",
-      h("Senior Software Engineer"),
-      " candidates with ",
-      h("8"),
-      " questions covering ",
-      h("open-ended, coding, multiple-choice, and whiteboard"),
-      " types, focusing on ",
-      h("practical problem-solving and technical depth"),
-      ".",
-    ],
-  },
-  {
-    label: "Behavioral",
-    icon: Users,
-    segments: [
-      "Conduct a ",
-      h("behavioral interview"),
-      " with ",
-      h("6"),
-      " questions mixing ",
-      h("open-ended and single-choice"),
-      " formats to evaluate ",
-      h("leadership, teamwork, and conflict resolution"),
-      ".",
-    ],
-  },
-  {
-    label: "User Research",
-    icon: Search,
-    segments: [
-      "Conduct ",
-      h("user research interviews"),
-      " with ",
-      h("6"),
-      " ",
-      h("open-ended"),
-      " questions to understand ",
-      h("product usage patterns, pain points, and unmet user needs"),
-      ".",
-    ],
-  },
-  {
-    label: "Screening Call",
-    icon: Briefcase,
-    segments: [
-      "Design a ",
-      h("screening call"),
-      " with ",
-      h("5"),
-      " questions mixing ",
-      h("open-ended, single-choice, and coding"),
-      " to quickly evaluate ",
-      h("technical fundamentals and communication skills"),
-      ".",
-    ],
-  },
-  {
-    label: "Case Study",
-    icon: BrainCircuit,
-    segments: [
-      "Design a ",
-      h("case study interview"),
-      " with ",
-      h("4"),
-      " questions including ",
-      h("whiteboard, multiple-choice, and open-ended"),
-      " problem analysis.",
-    ],
-  },
-  {
-    label: "Expert Interview",
-    icon: MessageSquareText,
-    segments: [
-      "Conduct an ",
-      h("expert interview"),
-      " with ",
-      h("5"),
-      " ",
-      h("open-ended and research"),
-      " questions to explore ",
-      h("domain expertise, industry trends, and strategic recommendations"),
-      " for the ",
-      h("AI industry"),
-      ".",
-    ],
-  },
-];
+const PROMPT_TEMPLATES: PromptTemplate[] = [];
 
 export function AIGenerator({ projectId }: { projectId?: string } = {}) {
   const router = useRouter();
@@ -514,9 +423,6 @@ export function AIGenerator({ projectId }: { projectId?: string } = {}) {
       setEditableQuestions(data.questions.map((q, i) => ({
         ...q,
         order: i + 1,
-        starterCode: q.starterCode
-          ? { ...q.starterCode, language: q.starterCode.language.toLowerCase() }
-          : undefined,
       })));
       setFeedback("");
       setEditingIndex(null);
@@ -558,13 +464,13 @@ export function AIGenerator({ projectId }: { projectId?: string } = {}) {
             interviewId: interview.id,
             order: i,
             text: q.text,
-            type: q.type as "OPEN_ENDED" | "SINGLE_CHOICE" | "MULTIPLE_CHOICE" | "CODING" | "WHITEBOARD" | "RESEARCH",
+            type: q.type as "OPEN_ENDED" | "SINGLE_CHOICE" | "MULTIPLE_CHOICE" | "RESEARCH",
             description: q.description ?? undefined,
             timeLimitSeconds: q.timeLimitSeconds ?? undefined,
             isRequired: q.isRequired ?? true,
             options: q.options ?? undefined,
             followUpPrompts: q.followUpPrompts ?? undefined,
-            starterCode: q.type === "CODING" && q.starterCode ? q.starterCode : undefined,
+            starterCode: undefined,
           })
         )
       );

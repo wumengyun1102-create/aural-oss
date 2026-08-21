@@ -25,20 +25,16 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { CodeBlock } from "@/components/code-editor/code-block";
-import { CodeEditorCanvas } from "@/components/code-editor/code-editor-canvas";
 import { cn } from "@/lib/utils";
 import {
   Check,
   CircleDot,
-  Code2,
   GripVertical,
   ListChecks,
   Loader2,
   MessageSquare,
   Microscope,
   Pencil,
-  PenLine,
   Plus,
   Trash2,
   X,
@@ -52,8 +48,6 @@ export const QUESTION_TYPES = [
   { value: "OPEN_ENDED", label: "Open Ended" },
   { value: "SINGLE_CHOICE", label: "Single Choice" },
   { value: "MULTIPLE_CHOICE", label: "Multiple Choice" },
-  { value: "CODING", label: "Coding" },
-  { value: "WHITEBOARD", label: "Whiteboard" },
   { value: "RESEARCH", label: "Research" },
 ] as const;
 
@@ -88,20 +82,6 @@ export const QUESTION_TYPE_STYLES: Record<
       "border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-800 dark:bg-violet-950 dark:text-violet-300",
     optionClass:
       "bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-300",
-  },
-  CODING: {
-    icon: Code2,
-    label: "Coding",
-    badgeClass:
-      "border-secondary-200 bg-secondary-50 text-secondary-700 dark:border-secondary-800 dark:bg-secondary-900/30 dark:text-secondary-300",
-    optionClass: "",
-  },
-  WHITEBOARD: {
-    icon: PenLine,
-    label: "Whiteboard",
-    badgeClass:
-      "border-primary-200 bg-primary-50 text-primary-700 dark:border-primary-800 dark:bg-primary-900/30 dark:text-primary-300",
-    optionClass: "",
   },
   RESEARCH: {
     icon: Microscope,
@@ -248,7 +228,7 @@ export function QuestionCard({
                       if (v === "MULTIPLE_CHOICE" && local.options) {
                         updates.options = { ...local.options, allowMultiple: true };
                       }
-                      if (v === "OPEN_ENDED" || v === "CODING" || v === "WHITEBOARD" || v === "RESEARCH") {
+                      if (v === "OPEN_ENDED" || v === "RESEARCH") {
                         updates.options = undefined;
                       }
                       update(updates);
@@ -351,48 +331,6 @@ export function QuestionCard({
                     <Plus className="mr-1 h-3 w-3" />
                     Add Option
                   </Button>
-                </div>
-              )}
-
-              {/* Starter code editor */}
-              {local.type === "CODING" && (
-                <div className="space-y-2">
-                  <Label className="text-xs">Starter Code</Label>
-                  <div
-                    className="overflow-auto rounded-md border border-zinc-800 code-scrollbar"
-                    style={{
-                      height: `${Math.max(
-                        200,
-                        ((local.starterCode?.code ?? "").split("\n").length + 2) * 20 + 40,
-                      )}px`,
-                      minHeight: 120,
-                    }}
-                  >
-                    <CodeEditorCanvas
-                      key={`code-editor-${index}`}
-                      fillParent
-                      dark
-                      initialData={JSON.stringify({
-                        code: local.starterCode?.code ?? "",
-                        language: local.starterCode?.language ?? "java",
-                      })}
-                      onAutoSave={(snapshot) => {
-                        try {
-                          const parsed = JSON.parse(snapshot);
-                          setLocal((prev) => ({
-                            ...prev,
-                            starterCode: {
-                              language: parsed.language,
-                              code: parsed.code,
-                            },
-                          }));
-                        } catch {
-                          /* ignore */
-                        }
-                      }}
-                      autoSaveInterval={500}
-                    />
-                  </div>
                 </div>
               )}
 
@@ -523,21 +461,7 @@ export function QuestionCard({
                   )}
                 </div>
               )}
-            {data.type === "CODING" && data.starterCode?.code && (
-              <div className="mt-2 overflow-hidden rounded-md border bg-zinc-950">
-                <div className="flex items-center gap-1.5 border-b border-zinc-800 bg-zinc-900 px-3 py-1.5">
-                  <Code2 className="h-3 w-3 text-zinc-400" />
-                  <span className="text-[10px] font-medium uppercase tracking-wide text-zinc-400">
-                    {data.starterCode.language}
-                  </span>
-                </div>
-                <CodeBlock
-                  code={data.starterCode.code}
-                  language={data.starterCode.language}
-                  className="max-h-96"
-                />
-              </div>
-            )}
+
             <div className="flex items-center gap-2 mt-2">
               <Badge variant="outline" className={cn("text-xs", style.badgeClass)}>
                 <TypeIcon className="mr-1 h-3 w-3" />

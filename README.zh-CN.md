@@ -60,7 +60,6 @@
   <tr>
     <td width="25%" align="center"><strong>🎙 语音、文字与视频</strong><br/><sub>支持多种访谈渠道，并根据回答实时调整对话</sub></td>
     <td width="25%" align="center"><strong>🧠 AI 生成访谈</strong><br/><sub>描述目标即可生成完整问题、评估标准与推荐设置</sub></td>
-    <td width="25%" align="center"><strong>💻 在线编程</strong><br/><sub>通过 Monaco 编辑器和 Excalidraw 白板完成技术评估</sub></td>
     <td width="25%" align="center"><strong>📊 自动分析报告</strong><br/><sub>生成逐题评分、亮点、改进方向和总结</sub></td>
   </tr>
   <tr>
@@ -113,7 +112,7 @@ Aural 是一个可自主执行结构化访谈的 AI 平台。创建访谈并分�
   <img src="public/images/docs/interview-new-ai.webp" alt="通过自然语言生成访谈" width="720" />
 </p>
 
-支持开放题、单选题、多选题、Monaco 在线编程题和 Excalidraw 白板题。
+支持开放题、单选题、多选题和研究型问题。
 
 <p align="center">
   <img src="public/images/docs/interview-edit-content.webp" alt="访谈问题编辑器" width="720" />
@@ -149,7 +148,7 @@ Aural 是一个可自主执行结构化访谈的 AI 平台。创建访谈并分�
 
 ### 执行访谈
 
-候选人可通过文字、语音或视频完成访谈。AI 会根据回答实时调整追问深度、语气和方向，并支持在线编程与白板。
+候选人可通过文字、语音或视频完成访谈。AI 会根据回答实时调整追问深度、语气和方向。
 
 <p align="center">
   <img src="public/images/docs/interview-session.webp" alt="实时 AI 访谈" width="720" />
@@ -162,13 +161,6 @@ Aural 是一个可自主执行结构化访谈的 AI 平台。创建访谈并分�
 <p align="center">
   <img src="public/images/docs/session-report.webp" alt="访谈分析报告" width="720" />
 </p>
-
-### 常见使用场景
-
-- **技术招聘**：使用在线编辑器和白板完成编程与系统设计面试
-- **用户研究**：通过 AI 追问挖掘更深层的需求和洞察
-- **行为面试**：规模化执行自然的语音访谈
-- **面试练习**：在正式面试前获得即时 AI 反馈
 
 ---
 
@@ -183,8 +175,6 @@ Aural 是一个可自主执行结构化访谈的 AI 平台。创建访谈并分�
 | AI / LLM | OpenAI、Google Gemini、Moonshot Kimi、MiniMax，可插拔提供商系统 |
 | 语音 | WebSocket 中继服务（火山引擎豆包、Azure OpenAI Realtime） |
 | UI | [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/) + [Radix](https://radix-ui.com/) |
-| 代码编辑器 | [Monaco Editor](https://microsoft.github.io/monaco-editor/) |
-| 白板 | [Excalidraw](https://excalidraw.com/) |
 | 图表 | [Recharts](https://recharts.org/) |
 
 ---
@@ -193,10 +183,10 @@ Aural 是一个可自主执行结构化访谈的 AI 平台。创建访谈并分�
 
 ```text
 ┌──────────────────────────────────────────────────────────────┐
-│                          浏览器                              │
+│                          浏览器                               │
 │  ┌───────────┐  ┌──────────────┐  ┌────────────────────────┐ │
-│  │ 管理面板  │  │ 访谈编辑器   │  │ 会话界面               │ │
-│  │           │  │              │  │（文字 / 语音 / 视频）  │ │
+│  │ 管理面板   │  │ 访谈编辑器     │  │ 会话界面                    │ │
+│  │           │  │              │  │（文字 / 语音 / 视频）     │ │
 │  └─────┬─────┘  └──────┬───────┘  └──────────┬─────────────┘ │
 │        └───────────┬───┘         ┌───────────┘               │
 │                    │             │ WebSocket                 │
@@ -236,10 +226,6 @@ Aural 是一个可自主执行结构化访谈的 AI 平台。创建访谈并分�
 | Supabase | `src/lib/supabase/` | 客户端、服务端、管理端工具和数据隔离 |
 
 ---
-
-## 部署
-
-你可以直接使用 Aural 云服务，也可以在自己的基础设施上部署完整平台。
 
 ### 云服务
 

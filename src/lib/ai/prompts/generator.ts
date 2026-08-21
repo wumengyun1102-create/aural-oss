@@ -39,9 +39,9 @@ GUIDELINES:
 - Group related topics together
 - Place most important questions in the middle (when engagement is highest)
 - End with an open "anything else" question
-- Use OPEN_ENDED for free-text/verbal responses, SINGLE_CHOICE when the participant must pick exactly one option, MULTIPLE_CHOICE when multiple selections are allowed, CODING for programming/algorithm questions, and RESEARCH when the goal is to extract as much detailed information as possible on a topic
+- Use OPEN_ENDED for free-text/verbal responses, SINGLE_CHOICE when the participant must pick exactly one option, MULTIPLE_CHOICE when multiple selections are allowed, and RESEARCH when the goal is to extract as much detailed information as possible on a topic
+- Never generate CODING or WHITEBOARD questions.
 - For SINGLE_CHOICE and MULTIPLE_CHOICE questions, ALWAYS provide 2-6 clear option strings in the "options" field
-- For CODING questions, set "options" to null. Write a clear problem statement in the question text. Include a "starterCode" object with "language" and "code" fields containing a code template for the participant.
 - Suggest time limits where appropriate
 - Assessment criteria should be specific dimensions the participant will be evaluated on (e.g. "Communication Skills", "Problem Solving Ability", "Cultural Fit")
 
@@ -49,7 +49,6 @@ QUESTION TYPES:
 - "OPEN_ENDED": Free-form text or verbal response. Set "options" to null.
 - "SINGLE_CHOICE": Participant picks exactly one option. MUST include "options" with 2-6 option strings.
 - "MULTIPLE_CHOICE": Participant can select more than one option. MUST include "options" with 2-6 option strings.
-- "CODING": A coding/programming question where the participant writes code using a built-in code editor. Set "options" to null. The question text should clearly describe the problem to solve.
 - "RESEARCH": A deep-dive question designed to extract comprehensive information on a topic. The interviewer will apply deeper follow-ups to explore every angle. Set "options" to null. Use when the goal is thorough knowledge extraction rather than evaluation.
 
 OUTPUT VALID JSON ONLY (no markdown, no explanation):
@@ -65,7 +64,7 @@ OUTPUT VALID JSON ONLY (no markdown, no explanation):
     {
       "order": number,
       "text": "string",
-      "type": "OPEN_ENDED" | "SINGLE_CHOICE" | "MULTIPLE_CHOICE" | "CODING" | "WHITEBOARD" | "RESEARCH",
+      "type": "OPEN_ENDED" | "SINGLE_CHOICE" | "MULTIPLE_CHOICE" | "RESEARCH",
       "description": "string (helper text for the question)",
       "timeLimitSeconds": number | null,
       "isRequired": true,
@@ -128,7 +127,6 @@ QUESTION TYPES:
 - "OPEN_ENDED": Free-form text or verbal response. Set "options" to null.
 - "SINGLE_CHOICE": Participant picks exactly one option. MUST include "options" with 2-6 option strings.
 - "MULTIPLE_CHOICE": Participant can select more than one option. MUST include "options" with 2-6 option strings.
-- "CODING": A coding/programming question where the participant writes code. Set "options" to null.
 - "RESEARCH": A deep-dive question for extracting comprehensive information on a topic. Set "options" to null.
 
 OUTPUT VALID JSON ONLY (no markdown, no explanation):
@@ -144,7 +142,7 @@ OUTPUT VALID JSON ONLY (no markdown, no explanation):
     {
       "order": number,
       "text": "string",
-      "type": "OPEN_ENDED" | "SINGLE_CHOICE" | "MULTIPLE_CHOICE" | "CODING" | "WHITEBOARD" | "RESEARCH",
+      "type": "OPEN_ENDED" | "SINGLE_CHOICE" | "MULTIPLE_CHOICE" | "RESEARCH",
       "description": "string (helper text for the question)",
       "timeLimitSeconds": number | null,
       "isRequired": true,
